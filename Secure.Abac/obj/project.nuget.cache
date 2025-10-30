@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "WOSFUuN/4/AQJQhTxQbCvCK5STU7yuBIYyk38sE7/chohhcTuglSJRQpn/Qz5JzQFtQhN0gtbmfUFvBiMbNWBA==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Lenovo\\Desktop\\AbacSolution\\Secure.Abac\\Secure.Abac.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Lenovo\\.nuget\\packages\\fluentvalidation\\12.0.0\\fluentvalidation.12.0.0.nupkg.sha512",
+    "C:\\Users\\Lenovo\\.nuget\\packages\\system.io.pipelines\\9.0.9\\system.io.pipelines.9.0.9.nupkg.sha512",
+    "C:\\Users\\Lenovo\\.nuget\\packages\\system.text.encodings.web\\9.0.9\\system.text.encodings.web.9.0.9.nupkg.sha512",
+    "C:\\Users\\Lenovo\\.nuget\\packages\\system.text.json\\9.0.9\\system.text.json.9.0.9.nupkg.sha512",
+    "C:\\Users\\Lenovo\\.nuget\\packages\\yamldotnet\\16.3.0\\yamldotnet.16.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

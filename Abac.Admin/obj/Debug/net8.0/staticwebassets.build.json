@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "fYBSWA80rScGwcL766gGrdU5yS0yo2p9s4wOnGpUD8I=",
+  "Source": "Abac.Admin",
+  "BasePath": "_content/Abac.Admin",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

@@ -1,0 +1,15 @@
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\bin\Debug\net8.0\Secure.Abac.AspNet.deps.json
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\bin\Debug\net8.0\Secure.Abac.AspNet.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\bin\Debug\net8.0\Secure.Abac.AspNet.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\bin\Debug\net8.0\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\bin\Debug\net8.0\Secure.Abac.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.AssemblyInfo.cs
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.A.BE830A95.Up2Date
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\refint\Secure.Abac.AspNet.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\Secure.Abac.AspNet.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.AspNet\obj\Debug\net8.0\ref\Secure.Abac.AspNet.dll

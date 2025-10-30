@@ -1,0 +1,12 @@
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\bin\Debug\net8.0\Secure.Abac.deps.json
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\bin\Debug\net8.0\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\bin\Debug\net8.0\Secure.Abac.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.AssemblyInfo.cs
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\refint\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\Secure.Abac.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac\obj\Debug\net8.0\ref\Secure.Abac.dll
