@@ -1,0 +1,17 @@
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.Storage.deps.json
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.Storage.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.Storage.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.AssemblyInfo.cs
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.A.CE0E7F64.Up2Date
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\refint\Secure.Abac.Storage.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\Secure.Abac.Storage.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\obj\Debug\net8.0\ref\Secure.Abac.Storage.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.Crypto.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Storage\bin\Debug\net8.0\Secure.Abac.Crypto.pdb

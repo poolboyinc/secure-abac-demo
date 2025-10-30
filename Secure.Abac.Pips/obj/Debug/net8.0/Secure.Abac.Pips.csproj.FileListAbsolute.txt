@@ -1,0 +1,15 @@
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\bin\Debug\net8.0\Secure.Abac.Pips.deps.json
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\bin\Debug\net8.0\Secure.Abac.Pips.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\bin\Debug\net8.0\Secure.Abac.Pips.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\bin\Debug\net8.0\Secure.Abac.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\bin\Debug\net8.0\Secure.Abac.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.AssemblyInfo.cs
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.A.FF00B2A7.Up2Date
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\refint\Secure.Abac.Pips.dll
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\Secure.Abac.Pips.pdb
+C:\Users\Lenovo\Desktop\AbacSolution\Secure.Abac.Pips\obj\Debug\net8.0\ref\Secure.Abac.Pips.dll

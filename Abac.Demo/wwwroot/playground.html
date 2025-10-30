@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>ABAC Policy Playground</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root { --card-bg: #fff; --muted: #666; --accent: #1565c0; }
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 20px; color:#111; background:#f6f8fb }
+        .wrap { max-width:1100px; margin: 0 auto; }
+        h1 { margin:0 0 12px 0; font-size:22px }
+        .grid { display:grid; grid-template-columns: 1fr 420px; gap:16px; align-items:start }
+        .card { background:var(--card-bg); border:1px solid #eee; border-radius:10px; padding:12px; box-shadow: 0 6px 24px rgba(20,20,30,0.03) }
+        label { display:block; font-weight:600; margin-top:10px; font-size:13px }
+        textarea, input { width:100%; box-sizing:border-box; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size:13px; padding:8px; border-radius:6px; border:1px solid #e6e9ee; background:#fff }
+        textarea { min-height:84px; max-height:400px; resize:vertical }
+        .row { display:flex; gap:8px; margin-top:10px }
+        button { padding:8px 12px; border-radius:8px; border:1px solid #d0d7e3; background:#fff; cursor:pointer; font-weight:600 }
+        button:hover { background:#f7f9fc }
+        pre { background:#fbfcfd; border:1px solid #f0f2f6; border-radius:8px; padding:10px; overflow:auto; font-size:13px }
+        .badge { display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; margin-left:8px }
+        .permit { background:#e6f6e6; color:#137a13 }
+        .deny { background:#fde2e2; color:#8a1f1f }
+        .na { background:#eef2ff; color:#27318a }
+        .small { color:var(--muted); font-size:13px }
+        .footer { margin-top:14px; color:var(--muted); font-size:13px }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>ABAC Policy Playground</h1>
+    <p class="small">Use <code>/evaluate</code> for custom attribute maps, or <code>/evaluate/http</code> to evaluate with live HTTP PIPs (claims, IP, time). View recent audit entries via <code>/audit</code>.</p>
+
+    <div class="grid">
+        <div class="card">
+            <label>Tenant</label>
+            <input id="tenant" value="default" />
+
+            <label>Policy (name or <code>*</code> for bundle)</label>
+            <input id="policy" value="*" />
+
+            <label>Action</label>
+            <input id="action" value="invoke" />
+
+            <label>Subject (JSON)</label>
+            <textarea id="subject">{ "user.id": "demo-user", "user.roles": ["Reader"], "user.clearance": 2 }</textarea>
+
+            <label>Resource (JSON)</label>
+            <textarea id="resource">{ "resource.type": "document", "resource.id": "doc-123", "resource.classification": 2 }</textarea>
+
+            <label>Environment (JSON)</label>
+            <textarea id="environment">{ "env.time": "10:15", "env.ip": "127.0.0.1" }</textarea>
+
+            <div class="row">
+                <button onclick="evaluate()">Evaluate (manual)</button>
+                <button onclick="evaluateHttp()">Evaluate (HTTP PIPs)</button>
+                <button onclick="loadAudit()">Load Audit</button>
+                <a href="/swagger" target="_blank" style="align-self:center; margin-left:6px" class="small">Swagger</a>
+            </div>
+
+            <div class="footer">
+                <div style="margin-top:8px"><strong>Notes:</strong> <span class="small">If using <code>/evaluate/http</code>, first visit <code>/login/{role}/{clearance}</code> to create a demo cookie.</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div><strong>Decision:</strong> <span id="badge" class="badge na">N/A</span></div>
+            <pre id="result" style="height:220px; margin-top:10px">No result yet.</pre>
+            <h3 style="margin-top:12px">Trace</h3>
+            <pre id="trace" style="height:180px">—</pre>
+            <h3 style="margin-top:12px">Audit Tail</h3>
+            <pre id="audit" style="height:160px; margin-top:6px">—</pre>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function evaluate() {
+        setBusy(true);
+        try {
+            const payload = {
+                tenant: document.getElementById('tenant').value || 'default',
+                policy: document.getElementById('policy').value || '*',
+                action: document.getElementById('action').value || 'invoke',
+                subject: JSON.parse(document.getElementById('subject').value || '{}'),
+                resource: JSON.parse(document.getElementById('resource').value || '{}'),
+                environment: JSON.parse(document.getElementById('environment').value || '{}')
+            };
+
+            const res = await fetch('/evaluate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            renderDecision(data);
+        } catch (err) {
+            document.getElementById('result').textContent = String(err);
+            document.getElementById('trace').textContent = '—';
+        } finally { setBusy(false); }
+    }
+
+    async function evaluateHttp() {
+        setBusy(true);
+        try {
+            const tenant = encodeURIComponent(document.getElementById('tenant').value || 'default');
+            const policy = encodeURIComponent(document.getElementById('policy').value || '*');
+            const res = await fetch(`/evaluate/http?tenant=${tenant}&policy=${policy}`);
+            const data = await res.json();
+            renderDecision(data);
+        } catch (err) {
+            document.getElementById('result').textContent = String(err);
+            document.getElementById('trace').textContent = '—';
+        } finally { setBusy(false); }
+    }
+
+    function renderDecision(data) {
+        const eff = ((data.decision && data.decision.effect) || (data.effect) || '').toLowerCase();
+        const badge = document.getElementById('badge');
+        badge.className = 'badge';
+        if (eff === 'permit') { badge.classList.add('permit'); badge.textContent = 'Permit'; }
+        else if (eff === 'deny') { badge.classList.add('deny'); badge.textContent = 'Deny'; }
+        else { badge.classList.add('na'); badge.textContent = 'NotApplicable'; }
+
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('trace').textContent = (data.decision && data.decision.trace) ? (data.decision.trace.join('\n')) : ((data.trace && data.trace.join) ? data.trace.join('\n') : '—');
+    }
+
+    async function loadAudit() {
+        try {
+            const res = await fetch('/audit?lines=100');
+            const data = await res.json();
+            document.getElementById('audit').textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+            document.getElementById('audit').textContent = String(err);
+        }
+    }
+
+    function setBusy(on) {
+        const btns = document.querySelectorAll('button');
+        btns.forEach(b => b.disabled = on);
+    }
+</script>
+</body>
+</html>

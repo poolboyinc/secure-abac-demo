@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Cookies" Version="2.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Secure.Abac\Secure.Abac.csproj" />
+    <ProjectReference Include="..\Secure.Abac.AspNet\Secure.Abac.AspNet.csproj" />
+    <ProjectReference Include="..\Secure.Abac.Pips\Secure.Abac.Pips.csproj" />
+    <ProjectReference Include="..\Secure.Abac.Storage\Secure.Abac.Storage.csproj" />
+    <ProjectReference Include="..\Secure.Abac.Crypto\Secure.Abac.Crypto.csproj" />
+  </ItemGroup>
+
+</Project>

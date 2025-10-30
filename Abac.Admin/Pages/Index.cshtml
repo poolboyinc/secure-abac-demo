@@ -1,0 +1,79 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Policies";
+}
+
+<style>
+.admin-grid { display: grid; grid-template-columns: 1fr 420px; gap: 18px; }
+.card { padding: 14px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); background: #fff; border:1px solid #eee }
+.badge { display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700 }
+.badge.ok { background:#e6f6e6; color:#157a15 }
+.badge.warn { background:#fff4e5; color:#7a5400 }
+.badge.err { background:#fde2e2; color:#8a1f1f }
+textarea { width:100%; height:360px; font-family: monospace }
+.flash { margin-bottom:12px; padding:10px; background:#fff9c4; border-radius:6px }
+.small { font-size:12px; color:#666 }
+</style>
+
+
+<h1>Policy Bundle</h1>
+
+
+@if (!string.IsNullOrWhiteSpace(Model.Flash)) {
+<div class="flash">@Model.Flash</div>
+}
+
+
+<div class="admin-grid">
+<div class="card">
+<form method="post" asp-page="." asp-antiforgery="true">
+@Html.AntiForgeryToken()
+<label><strong>Bundle JSON</strong> <span class="small">(edit then Publish)</span></label>
+<textarea id="policyJson" name="policyJson">@Model.PolicyJson</textarea>
+
+
+<div style="margin-top:10px; display:flex; gap:8px; align-items:center">
+<button type="submit">Publish</button>
+<a class="small" href="/Keys">Manage keys</a>
+<span style="margin-left:auto" class="small">Tenant: <strong>default</strong></span>
+</div>
+</form>
+
+
+<div style="margin-top:12px" class="small">
+<strong>Signature:</strong>
+@if (!Model.SignaturePresent) {
+<span class="badge warn">Unsigned</span>
+<div class="small">Bundle is not signed. Generate keys on the Keys page to enable signing.</div>
+}
+else if (Model.SignatureValid == true) {
+<span class="badge ok">Valid</span>
+<div class="small">@Model.SignatureMessage</div>
+}
+else if (Model.SignatureValid == false) {
+<span class="badge err">Invalid</span>
+<div class="small">@Model.SignatureMessage</div>
+}
+else {
+<span class="badge warn">Unknown</span>
+<div class="small">@Model.SignatureMessage</div>
+}
+</div>
+</div>
+
+
+<div class="card">
+<h3>Policy Quick Info</h3>
+<p class="small">This panel helps you validate and preview bundles. Use the Policies page to see a compact list of policies.</p>
+
+
+<h4 style="margin-top:8px">Bundle JSON Preview</h4>
+<pre style="height:240px; overflow:auto">@Model.PolicyJson</pre>
+
+
+<div style="margin-top:10px">
+<a class="small" href="/Policies">View policies</a>
+</div>
+</div>
+</div>

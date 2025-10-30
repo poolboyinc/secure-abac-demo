@@ -1,0 +1,39 @@
+@page
+@model KeysModel
+@{
+ViewData["Title"] = "Keys";
+}
+<style>
+.card { padding:14px; border-radius:8px; border:1px solid #eee; background:#fff }
+.small { font-size:13px; color:#666 }
+.badge { display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700 }
+.badge.ok { background:#e6f6e6; color:#157a15 }
+.badge.miss { background:#fff4e5; color:#7a5400 }
+</style>
+
+
+<h1>Keys</h1>
+
+
+<div class="card">
+<p class="small">The admin can generate an RSA keypair for signing policy bundles. Store keys securely in production.</p>
+
+
+<div style="display:flex; gap:12px; align-items:center; margin-bottom:10px">
+<div>
+<strong>Private key</strong>
+@if (Model.HasPrivate) { <span class="badge ok">Present</span> } else { <span class="badge miss">Missing</span> }
+</div>
+<div>
+<strong>Public key</strong>
+@if (Model.HasPublic) { <span class="badge ok">Present</span> } else { <span class="badge miss">Missing</span> }
+</div>
+</div>
+
+
+<form method="post" asp-page="/Keys" asp-antiforgery="true">
+@Html.AntiForgeryToken()
+<button type="submit" formaction="/Keys?handler=Generate">Generate new RSA key pair</button>
+<div class="small" style="margin-top:8px">Generating a key will overwrite existing keys in the demo data directory.</div>
+</form>
+</div>

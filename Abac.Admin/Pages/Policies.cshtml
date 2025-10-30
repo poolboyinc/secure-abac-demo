@@ -1,0 +1,34 @@
+@page
+@model PoliciesModel
+@{
+ViewData["Title"] = "Policies";
+}
+<style>
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { text-align:left; padding:8px; border-bottom:1px solid #f0f0f0 }
+.card { padding:12px; border-radius:8px; border:1px solid #eee; background:#fff }
+.small { font-size:13px; color:#666 }
+</style>
+
+
+<h1>Policies</h1>
+
+
+<div class="card">
+<p class="small">Compact listing of policies in the active bundle.</p>
+<table class="table">
+<thead>
+<tr><th>Name</th><th>Effect</th><th>Target</th></tr>
+</thead>
+<tbody>
+@foreach (var it in Model.Items)
+{
+<tr>
+<td>@it.Name</td>
+<td>@it.Effect</td>
+<td style="font-family:monospace; font-size:13px">@it.Target</td>
+</tr>
+}
+</tbody>
+</table>
+</div>

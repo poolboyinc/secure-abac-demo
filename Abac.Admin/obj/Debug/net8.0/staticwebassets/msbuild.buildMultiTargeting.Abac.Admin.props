@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Abac.Admin.props" />
+</Project>
